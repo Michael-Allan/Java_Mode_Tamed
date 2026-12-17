@@ -1,11 +1,11 @@
 ;;; jmt-mode.el --- JMT Mode  -*- lexical-binding: t; -*-
 
-;; Copyright © 2019-2024 Michael Allan.
+;; Copyright © 2019-2024, 2026 Michael Allan.
 ;;
 ;; Author: Michael Allan <mike@reluk.ca>
 ;; Version: 0-snapshot
 ;; SPDX-License-Identifier: MIT
-;; Package-Requires: ((emacs "27.1"))
+;; Package-Requires: ((emacs "31.1"))
 ;; Keywords: languages, c
 ;; URL: http://reluk.ca/project/Java/Emacs/
 ;;
@@ -660,7 +660,7 @@ See also `java-font-lock-keywords-1', which is for minimal untamed highlighting.
           k-last); Previous fontifier element.
      (while; Searching the list, fontifier by fontifier.
          (progn
-           (if (equal (car k) '(eval list "\\<\\(@[a-zA-Z0-9]+\\)\\>" 1 c-annotation-face))
+           (if (equal (car k) '(eval list "\\_<\\(@[a-zA-Z0-9]+\\)\\_>" 1 c-annotation-face))
                ;; Dud fontifier: works under Java Mode, fails under JMT Mode unless
                ;; changed in two places `"\\_<\\(@[a-zA-Z0-9]+\\)\\>" 1 c-annotation-face t`.
                (progn;                    1 ↑                                           2 ↑
